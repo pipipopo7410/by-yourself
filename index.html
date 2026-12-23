@@ -38,8 +38,31 @@ footer{padding-right:58px}main{padding-bottom:35px} @media(max-width:680px){foot
 /* 輸入與輸出：以主要學習任務區分 */
 .phase-labels{display:grid;grid-template-columns:3fr 1fr;gap:8px;text-align:center;letter-spacing:.12em}.phase-labels b{border-radius:12px;padding:6px;background:#dcefe6;color:#265e50}.phase-labels b:last-child{background:#f9dfb7;color:#7c481c}.track{margin:0;gap:8px}.track label{background:#edf7f1;padding:10px 3px;border-radius:13px;position:relative}.track label.output-stage{background:#fff0d6}.track label svg,.track label:nth-child(even) svg{background:#d4eee0}.track label.output-stage svg,.track label.output-stage:nth-child(even) svg{background:#ffda9e}.track:before{display:none}.track label:not(:last-child):after{content:'›';position:absolute;right:-10px;top:28px;color:#547a69;font-size:24px;z-index:2}.track label:nth-child(3):after{color:#9b642c}.phase-progress{display:grid;gap:5px}.steps>*{border-radius:8px 8px 0 0;background:#edf7f1;padding-top:5px}.steps .output-stage{background:#fff0d6}.steps .output-stage.now{border-color:#d88938;color:#75451c}.input-panel{border-top:5px solid #b3ddc8}.output-panel{border-top:5px solid #e7a854;background:#fffcf7}.output-panel .clock{background:#ffebca}.output-panel .clock.late{background:#ffe0b2}.pace-tip{text-align:center;color:#376b58;font-weight:700}.early{display:block;font-weight:700;margin:0 2px 9px;color:#315b4f}.ways small,.ways button:last-child small{color:#65716c}.ways button:disabled{background:#e8ebe7!important;color:#828b85;border-color:#a8b1aa;box-shadow:none;cursor:default;transform:none}.ways button:disabled small{color:#737d76}.ways button:disabled .already{font-size:1.8cqw}.ways button:disabled:hover{transform:none;box-shadow:none}.ways button:nth-child(2){background:#ffe1a9}.ways button:last-child{background:#dce8f0}.ways button:last-child b{font-size:2.9cqw}
 @media(max-width:680px){.phase-labels b{font-size:13px;padding:3px}.track label{padding:8px 1px}.track label:not(:last-child):after{top:14px;font-size:19px}.ways button:last-child b{font-size:5.6cqw}.ways button:disabled .already{font-size:3.2cqw}.early{font-size:13px}}
+
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;touch-action:manipulation}
+header,main,footer{margin:0 auto;width:min(94%,1000px)}
+header{height:auto;min-height:60px;padding:6px 0;gap:24px}
+.brand{white-space:nowrap;flex:none}
+#timeline{flex:1;min-width:0;max-width:740px}
+#timeline:empty{display:none}
+#timeline .phase-labels{gap:4px;font-size:14px;margin-bottom:4px}
+#timeline .phase-labels b{padding:0;border-radius:6px}
+.chevrons{display:flex;list-style:none;padding:0;margin:0;--tip:14px}
+.chevrons li{flex:1;min-width:0;line-height:42px;text-align:center;font-weight:700;font-size:clamp(15px,1.8vw,20px);color:#626d6b;background:#e1e5e3;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%)}
+.chevrons li+li{margin-left:calc(4px - var(--tip))}
+.chevrons li:first-child{clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);border-radius:8px 0 0 8px}
+.chevrons li[aria-current]{background:#ffd18a;color:#302109;font-weight:900}
+main{min-height:0;height:max-content;align-self:center;padding:10px 0;transform-origin:center;grid-template-columns:minmax(0,1fr)}
+footer{min-height:54px;padding-right:70px}
+.panel{min-width:0}.task{font-size:clamp(18px,2.1vw,23px)}.task span{min-width:0}.task b{font-size:17px}
+.clock .early{font-size:clamp(14px,1.6vw,17px);padding:0 4px}
+#err:empty{display:none}
+@media(max-height:820px){.panel{padding:16px;gap:10px}.stack{gap:9px}.ways{width:min(100%,73dvh,730px)}.clock{padding:12px 6px}.nav button{padding:7px 13px}}
+@media(max-width:740px){header{flex-direction:column;gap:3px;min-height:0;padding:4px 0}.brand{min-height:30px;padding:0}.brand svg{width:26px}#timeline{width:100%;flex:auto}.chevrons{--tip:8px}.chevrons li{font-size:clamp(12px,3.7vw,16px);line-height:33px}#timeline .phase-labels{font-size:12px}.panel{padding:12px;gap:9px}.ways{width:min(100%,48dvh)}footer{font-size:11px}.task{font-size:17px}.clock strong{font-size:39px}.clock button{min-height:36px;padding:4px 12px}.nav{gap:4px}.nav button{padding:7px}.quiz .split{gap:6px}.quiz .clock{padding:5px}.quiz .clock strong{font-size:28px}.quiz .answers button{min-height:36px;padding:5px 9px}}
+@media(orientation:landscape) and (max-height:540px){header{flex-direction:row}.split,.cards,.charts{grid-template-columns:1fr 1fr}.brand{font-size:13px}footer{min-height:34px}.ways{aspect-ratio:720/385;width:min(100%,78dvh)}.ways button:first-child{width:41%;left:1%;top:12%}.ways button:nth-child(2){width:33%;left:44%;top:0}.ways button:last-child{width:26%;left:72%;top:49%}.ways button b,.ways button:nth-child(2) b,.ways button:last-child b{font-size:3.2cqw}.ways button small,.ways button:last-child small,.ways button:disabled .already{font-size:2cqw}}
 </style></head><body>
-<header><button class="plain brand" onclick="home()"><svg viewBox="0 0 40 40" fill="#75d9ab" stroke="#173e39" stroke-width="2.5" stroke-linejoin="round"><path d="M13 4h14M16 4v12L5 32q-2 5 4 5h22q6 0 4-5L24 16V4" fill="#fff"/><path d="M12 22q6-3 16 0l7 10q2 5-4 5H9q-6 0-4-5Z"/><path d="M15 29h1m7-2h2"/></svg>自主學習實驗室</button><button class="plain" onclick="guide()">流程小抄 ↗</button></header><main id="app"></main><footer><span>剛剛數位小教室 · v1.1</span><span id="storage">進度只存在這台裝置</span></footer>
+<header><button class="plain brand" onclick="home()"><svg viewBox="0 0 40 40" fill="#75d9ab" stroke="#173e39" stroke-width="2.5" stroke-linejoin="round"><path d="M13 4h14M16 4v12L5 32q-2 5 4 5h22q6 0 4-5L24 16V4" fill="#fff"/><path d="M12 22q6-3 16 0l7 10q2 5-4 5H9q-6 0-4-5Z"/><path d="M15 29h1m7-2h2"/></svg>自主學習實驗室</button><div id="timeline"></div></header><main id="app"></main><footer><span>剛剛數位小教室 · v1.2</span><span id="storage">進度只存在這台裝置</span></footer>
 <script src="questions.js"></script><script>
 const $=id=>document.getElementById(id), names=['初讀課本','影片','再讀課本','強化'], mins=[5,10,5,10],levels=['還在找方向','認得幾個名詞','能說出大意','能自己解釋','能用在新例子'], key='by-yourself-v1',junyi='https://www.junyiacademy.org/junyi-science/science-juni/junyi-middle-school-biology/s4bxd-/e/njbxd7ac'
 let s=null, page='home',video=0
@@ -53,7 +76,27 @@ save()
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('storage').textContent='目前只能暫存，請保持分頁開啟'}}
 function esc(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')}
 function btn(label,act,cls=''){return '<button class="'+cls+'" onclick="'+act+'">'+label+'</button>'}
-function view(html,p){page=p;$('app').innerHTML=html;window.scrollTo(0,0);tick()}
+function view(html,p){
+ page=p
+ $('timeline').innerHTML=['run','choose','rate'].includes(p)?timeline():''
+ $('app').innerHTML=html
+ tick()
+ fit()
+}
+function fit(){
+ const el=$('app')
+ el.style.transform='none'
+ const space=document.body.clientHeight-document.querySelector('header').offsetHeight-document.querySelector('footer').offsetHeight
+ const factor=Math.min(1,space/el.offsetHeight,document.body.clientWidth/el.scrollWidth)
+ el.style.transform='scale('+Math.max(.01,factor)+')'
+}
+if(typeof ResizeObserver!=='undefined'){
+ const observer=new ResizeObserver(fit)
+ for(const el of [document.body,$('app'),document.querySelector('header'),document.querySelector('footer')])observer.observe(el)
+ document.fonts.ready.then(fit)
+}
+window.addEventListener('resize',fit)
+window.addEventListener('wheel',e=>{if(!e.ctrlKey)e.preventDefault()},{passive:false})
 function art(b){return `<svg viewBox="0 0 340 210" aria-hidden="true"><g stroke="#203e39" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
 <ellipse cx="175" cy="187" rx="121" ry="9" fill="#183d391a" stroke="none"/>
 <g fill="#fffef7"><path d="M65 67l4 13 12 4-12 4-4 13-4-13-12-4 12-4Z"/><path d="M276 97l3 9 9 3-9 3-3 10-3-10-9-3 9-3Z"/><circle cx="107" cy="40" r="5"/><circle cx="300" cy="62" r="4"/></g>
@@ -67,12 +110,12 @@ function home(){pause();view(`<div class="intro center"><h1>今天，換你掌�
 ${s?'<div class="row note"><span>'+s.mode+' ・ '+esc(s.title)+' ／ '+(s.end?'已完成':names[s.i])+'</span>'+btn(s.end?'看成果':'接著學','resume()','primary')+btn('清除','clearAll()','plain')+'</div>':''}
 <div class="cards">${['引導自學','自由自學'].map((n,i)=>`<button class="mode ${i?'b':''}" onclick="setup(${i})"><span class="badge">${i?'B':'A'}</span>${art(i)}<h2>${n}</h2><p>${i?'自選主題和時間，試出你的讀書節奏。':'第一次體驗？跟著老師一步步來！'}</p><div class="arrow">${i?'規劃我的學習':'植物的感應 · 30 分鐘'}<b>→</b></div></button>`).join('')}</div>`,'home')}
 function clearAll(){if(confirm('要清除這台裝置上的本次紀錄嗎？')){s=null;save();home()}}
-const tips=['先快速讀過課本，圈出不懂的地方，再用幾個詞畫出架構。','帶著問題看影片，找出答案。','回頭看圈起來的地方，畫重點、改架構圖，帶著剩下的疑問去問人。','闔上課本，用自己的話講解、透過答題找盲點，或用白紙整理記憶。']
+
 const icons=['M2 5Q8 3 12 6Q16 3 22 5V20Q17 18 12 21Q7 18 2 20ZM12 6V21','M3 4H21V20H3ZM10 8L16 12L10 16Z','M16 16L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M6 10L9 13L14 7','M14 2L3 14H11L10 22L21 10H13Z','M4 3H20V21H4ZM7 12L11 16L17 8','M3 4H21V17H11L6 22V17H3ZM7 9H17M7 13H13','M4 2H15L20 7V22H4ZM15 2V7H20M8 12H16M8 16H13']
 function icon(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'}
 function line(b){return '<div class="phase-labels"><b>輸入</b><b>輸出</b></div><div class="track">'+names.map((n,i)=>'<label class="'+(i===3?'output-stage':'input-stage')+'">'+icon(i)+'<b>'+n+'</b>'+(b?'<input aria-label="'+n+'分鐘" type="number" min="0" max="180" id="m'+i+'" value="'+mins[i]+'">':'<span><strong>'+mins[i]+'</strong> 分</span>')+'</label>').join('')+'</div>'}
-function guide(){pause();view('<div class="panel"><h2>三明治法</h2>'+line(false)+'<div class="stack">'+tips.map((t,i)=>'<div><b>'+names[i]+'　</b>'+t+'</div>').join('')+'</div><div class="nav">'+btn('回首頁','home()')+(s?btn('回到我的學習','resume()','primary'):'')+'</div></div>','guide')}
-function setup(b){view('<div class="panel"><h2>'+(b?'B　今天想學什麼？':'A　植物的感應')+'</h2>'+(b?'<input id="topic" maxlength="35" placeholder="自訂主題"><input id="url" placeholder="影片或教材網址（選填）"><small>單位為分鐘，填 0 略過。</small>':'<span>課本第 145～147 頁　·　白紙　·　筆　·　耳機</span>')+line(b)+'<p class="pace-tip">時間只是建議，完成就往下走！</p><div id="err" class="err"></div><div class="nav">'+btn('返回','home()')+btn('開始學習 →','start('+b+')','primary')+'</div></div>','setup')}
+
+function setup(b){view('<div class="panel"><h2>'+(b?'B　今天想學什麼？':'A　植物的感應')+'</h2>'+(b?'<input id="topic" maxlength="35" placeholder="自訂主題"><input id="url" placeholder="影片或教材網址（選填）"><small>單位為分鐘，填 0 略過。</small>':'<span>課本第 145～147 頁　·　白紙　·　筆</span>')+line(b)+'<p class="pace-tip">時間只是建議，完成就往下走！</p><div id="err" class="err"></div><div class="nav">'+btn('返回','home()')+btn('開始學習 →','start('+b+')','primary')+'</div></div>','setup')}
 function start(b){let time=b?mins.map((_,i)=>Number($('m'+i).value)):mins,title=b?$('topic').value.trim():'植物的感應',url=b?$('url').value.trim():''
 if(!title||!time.some(Boolean)||time.some(x=>!Number.isInteger(x)||x<0||x>180))return $('err').textContent='請填好主題，每步 0～180 分鐘，至少保留一步。'
 if(url)try{if(new URL(url).protocol!=='https:')throw 0}catch{return $('err').textContent='請貼上完整的 https 網址，或先留白。'}
@@ -82,43 +125,45 @@ function elapsed(){return s.used[s.i]+(s.at?Math.max(0,Date.now()-s.at):0)}
 function pause(){if(s?.at){s.used[s.i]=elapsed();s.at=0;save()}}
 function resume(){s.practice??=[];s.bonus??=[];if(s.end)return report();if(s.rating)return rate();s.at=s.at||Date.now();save();run()}
 function fmt(n){return Math.floor(n/60).toString().padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-function tick(){if(page!=='run')return;let left=s.time[s.i]*60-Math.floor(elapsed()/1000);$('clock').classList.toggle('late',left<=0);$('num').textContent=fmt(Math.abs(left));$('status').textContent=!s.at?'已暫停':left<=0?'超出建議時間':'剩餘時間';$('pause').textContent=s.at?'暫停':'繼續';$('extra').hidden=left>0}
+function tick(){if(page!=='run')return;let left=s.time[s.i]*60-Math.floor(elapsed()/1000);$('clock').classList.toggle('late',left<=0);$('num').textContent=fmt(Math.abs(left));$('status').textContent=!s.at?'已暫停':left<=0?'超出建議時間':'建議時間';$('pause').textContent=s.at?'暫停':'繼續';$('extra').hidden=left>0}
 function extend(){if(s.i!==2||s.bonus[s.i])return;s.bonus[s.i]=true;s.time[s.i]+=2;save();$('extra').innerHTML='釐清這個問題，就往下走！';tick()}
 setInterval(tick,300)
 function toggle(){if(s.at)pause();else{s.at=Date.now();save()}tick()}
-function steps(){return '<div class="phase-progress"><div class="phase-labels"><b>輸入</b><b>輸出</b></div><div class="steps">'+names.map((n,i)=>`<div class="${i===3?'output-stage':'input-stage'} ${i===s.i?'now':i<s.i?'done':''}"><span>0${i+1} </span>${n}</div>`).join('')+'</div></div>'}
+function timeline(){
+return '<div class="phase-labels"><b>輸入</b><b>輸出</b></div><ol class="chevrons" aria-label="學習時間軸">'+names.map((name,i)=>'<li '+(i===s.i?'aria-current="step"':'')+'>'+name+'</li>').join('')+'</ol>'
+}
 function clock(){let t=['圈好疑問，準備往下走！','記下關鍵句，準備再讀課本！','把問題留下來，找人一起想！','完成手上這一項，就可以收尾囉！'][s.i]
 if(s.i===2&&!s.bonus[s.i])t=btn('回查疑問 ＋2 分','extend()')
-return '<div id="clock" class="clock"><div id="status"></div><strong id="num"></strong><small class="early">完成任務就能提前進階！</small><div id="extra" hidden>'+t+'</div><button id="pause" onclick="toggle()"></button></div>'}
+return '<div id="clock" class="clock"><div id="status"></div><strong id="num"></strong><small class="early">可以提早完成，不用等倒數結束！</small><div id="extra" hidden>'+t+'</div><button id="pause" onclick="toggle()"></button></div>'}
 function link(u,t){return '<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+t+' ↗</a>'}
 function tasks(a){return a.map((x,i)=>'<div class="task"><b>'+(i+1)+'</b><span>'+x+'</span></div>').join('')}
 function opts(a,v,f){return '<div class="opts">'+a.map((n,i)=>btn(n,f+'('+i+')',v===i?'on':'')).join('')+'</div>'}
 function movie(){let a=s.mode==='A',id=a?['UK_MxjBk3-o','UdB1_JX-cMI'][video]:s.url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|watch\?.*?v=))([\w-]{11})/)?.[1]
 return '<div class="stack">'+(id?'<iframe title="教學影片" allowfullscreen allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1"></iframe>'+link('https://youtu.be/'+id,'無法播放？另開影片'):s.url?link(s.url,'打開我的教材'):tasks(['從課本找一個關鍵詞，加上年級和科目。','選一段能回答你問題的影片，試著和課本對照。'])+link('https://www.junyiacademy.org/','到均一找教材')+link('https://www.youtube.com/results?search_query='+encodeURIComponent(s.title),'搜尋 YouTube'))+'</div>'}
 const methods=['費曼學習法','白紙學習法','刷題']
-function choose(){pause();s.strategy=null;save();view(steps()+'<div class="panel output-panel"><h2>輸出，才知道自己懂了多少！</h2><div class="ways">'+[0,2,1].map(j=>'<button '+(j===1&&s.mode==='A'?'disabled aria-label="白紙學習法：本次不開放"':'onclick="strategy('+j+')"')+'>'+icon([5,6,4][j])+'<b>'+methods[j]+'</b><small>'+['口語輸出','文字輸出','答題輸出'][j]+'</small>'+(j===1&&s.mode==='A'?'<small class="already">本次不開放</small>':'')+'</button>').join('')+'</div>'+btn('暫存離開','home()','plain')+'</div>','choose')}
+function choose(){pause();s.strategy=null;save();view('<div class="panel output-panel"><h2>輸出，才知道自己懂了多少！</h2><div class="ways">'+[0,2,1].map(j=>'<button '+(j===1&&s.mode==='A'?'disabled aria-label="白紙學習法：本次不開放"':'onclick="strategy('+j+')"')+'>'+icon([5,6,4][j])+'<b>'+methods[j]+'</b><small>'+['口語輸出','文字輸出','答題輸出'][j]+'</small>'+(j===1&&s.mode==='A'?'<small class="already">本次不開放</small>':'')+'</button>').join('')+'</div>'+btn('暫存離開','home()','plain')+'</div>','choose')}
 function strategy(i){if(s.mode==='A'&&i===1)return;s.strategy=i;resume()}
 function drill(){
 let k=s.practice.length-(s.feedback?1:0),[q,opts,ans,why,table]=bank[k],letters='ABCD',done=s.feedback,correct=s.practice[k]===ans
 let html='<b>'+q+'</b>'+(table?'<table>'+table.map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</table>':'')
 html+='<div class="answers">'+opts.map((v,j)=>'<button '+(done?'disabled class="'+(j===ans?'right':j===s.practice[k]?'wrong':'')+'"':'onclick="pick('+j+')"')+'>'+letters[j]+'　'+v+'</button>').join('')+'</div>'
-view(steps()+'<div class="panel quiz output-panel"><div class="row"><h2>刷題　'+(k+1)+' / 20</h2>'+btn('換個方法','choose()','plain')+'</div><div class="split"><div class="stack">'+html+'</div><div class="stack">'+clock()+(done?'<div class="note"><b>'+(correct?'答對了！':'正解是 '+letters[ans])+'</b><p>'+why+'</p></div>':'')+'</div></div><div class="nav">'+btn('暫存離開','home()','plain')+(k===19&&done?'':btn('完成輸出 →','finish()'))+(done?btn(k===19?'完成練習 →':'下一題 →',k===19?'finish()':'nextQ()','primary'):'')+'</div></div>','run')}
+view('<div class="panel quiz output-panel"><div class="row"><h2>刷題　'+(k+1)+' / 20</h2>'+btn('換個方法','choose()','plain')+'</div><div class="split"><div class="stack">'+html+'</div><div class="stack">'+clock()+(done?'<div class="note"><b>'+(correct?'答對了！':'正解是 '+letters[ans])+'</b><p>'+why+'</p></div>':'')+'</div></div><div class="nav">'+btn('暫存離開','home()','plain')+(k===19&&done?'':btn('完成輸出 →','finish()'))+(done?btn(k===19?'完成練習 →':'下一題 →',k===19?'finish()':'nextQ()','primary'):'')+'</div></div>','run')}
 function pick(i){if(s.feedback)return;s.practice.push(i);s.feedback=true;save();drill()}
 function nextQ(){s.feedback=false;save();drill()}
-function run(){let i=s.i,a=s.mode==='A',body='',title=['翻開課本，找出你的第一個問題！','帶著問題看影片','再讀課本，看看哪裡想通了！','換你出招！'][i],next=i===3?'完成輸出 →':'已完成，下一步 →'
-if(i===0)body=tasks([a?'翻到課本第 145～147 頁，快速讀過「植物的感應」。':'先看標題，想想你最想弄懂什麼，再快速讀一遍。','圈出不懂的地方，在旁邊畫一個「？」。','拿出白紙，用幾個詞和線條畫出簡單架構。'])+'<div class="note">先抓大意就好！每一個問號，都是等一下找答案的線索。</div>'
+function run(){let i=s.i,a=s.mode==='A',body='',title=['初讀課本','帶著問題看影片','再讀課本','換你出招！'][i],next=i===3?'完成輸出 →':'已完成，下一步 →'
+if(i===0)body=tasks([a?'速讀課本第 145～147 頁':'速讀課文','圈出不懂的地方','畫出簡易架構圖（無需精美）'])
 if(i===1)body=movie()
-if(i===2)body=tasks([a?'翻回課本第 145～147 頁，替弄懂的問題打勾。':'回到課本剛才的問號，能解釋的就打個勾。','正式畫出重點，看看白紙上的架構圖可以怎麼改。','還有疑問？把問題說清楚，找同學或老師一起想！'])+'<p class="note">發現自己原本想錯了？太好了，現在就把新發現補上去！</p>'
+if(i===2)body=tasks([a?'重讀第 145～147 頁圈起來的地方':'重讀圈起來的地方','弄懂了就打勾，畫出重點','修正架構圖'])
 if(i===3){
 if(s.strategy==null)return choose()
 title=methods[s.strategy]
 if(s.strategy===2&&a)return drill()
 body=tasks([['闔上課本，像教第一次聽的同學一樣，講一個概念。','卡住了？翻書找到缺的那一段。','換個自己的例子，再講一次！'],['闔上課本，拿一張白紙。','憑記憶寫下關鍵詞，畫線連起來。','打開課本，換色補上遺漏或修正錯誤。'],['挑出課本或習作的練習題。','先自己作答，再核對答案。','挑一道錯題，試著說出原因。']][s.strategy])+btn('換個方法','choose()','plain')}
-view(steps()+'<div class="panel '+(i===3?'output-panel':'input-panel')+'"><div class="sub">'+s.mode+'　/　'+esc(s.title)+'</div><h2>'+title+'</h2>'+(i===1&&a?opts(['教學影片','進階挑戰（選看）'],video,'switchVideo'):'')+'<div class="split"><div class="stack">'+body+'</div>'+clock()+'</div>'+'<div class="nav">'+btn('暫存離開','home()','plain')+(i===1?btn('略過影片','skip()','plain'):'')+(next?btn(next,'finish()','primary'):'')+'</div></div>','run')}
+view('<div class="panel '+(i===3?'output-panel':'input-panel')+'"><div class="sub">'+s.mode+'　/　'+esc(s.title)+'</div><h2>'+title+'</h2>'+(i===1&&a?opts(['教學影片','進階挑戰（選看）'],video,'switchVideo'):'')+'<div class="split"><div class="stack">'+body+'</div>'+clock()+'</div>'+'<div class="nav">'+btn('暫存離開','home()','plain')+(i===1?btn('略過影片','skip()','plain'):'')+(next?btn(next,'finish()','primary'):'')+'</div></div>','run')}
 function switchVideo(i){video=i;run()}
 function finish(){pause();s.rating=true;save();rate()}
 function skip(){pause();advance()}
-function rate(){view(steps()+'<div class="panel"><h2>現在，你能做到哪一步？</h2><p>憑現在的感覺選。發現新疑問，分數變低也沒關係！</p>'+levels.map((x,i)=>btn(i*25+'%　'+x,'record('+i+')')).join('')+btn('回去再想一下','s.rating=false;resume()','plain')+'</div>','rate')}
+function rate(){view('<div class="panel"><h2>現在，你能做到哪一步？</h2><p>憑現在的感覺選。發現新疑問，分數變低也沒關係！</p>'+levels.map((x,i)=>btn(i*25+'%　'+x,'record('+i+')')).join('')+btn('回去再想一下','s.rating=false;resume()','plain')+'</div>','rate')}
 function record(i){s.ratings[s.i]=i*25;advance()}
 function advance(){s.rating=false;let i=s.time.findIndex((t,j)=>j>s.i&&t>0);if(i<0){s.end=true;save();report()}else{s.i=i;resume()}}
 function charts(){
@@ -150,3 +195,4 @@ if(s?.at)pause();home()
 </script>
 <script src="./home-button.js"></script>
 </body></html>
+
